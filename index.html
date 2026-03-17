@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ImmunoFlow — A kinetic, physics-driven exploration of the human immune system. Innate vs Adaptive, Active vs Passive immunity, and a live simulation lab."/>
+  <title>ImmunoFlow — A Kinetic Exploration of Human Defense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="blob-layer" id="blobLayer"></div>
+<!-- Floating pathogens -->
+<div class="pathogen-field" id="pathogenField"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Immuno<span style="background:linear-gradient(90deg,var(--c-cyan),var(--c-purple-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Flow</span></div>
+  <ul class="nav-links">
+    <li><a href="#matrix">Matrix</a></li>
+    <li><a href="#innate-adaptive">Innate vs Adaptive</a></li>
+    <li><a href="#active-passive">Active vs Passive</a></li>
+    <li><a href="#simulation-lab">Sim Lab</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-badge"><span class="hero-badge-dot"></span> Biotech Educational Experience · 2025</div>
+    <h1>Immuno<br>Flow</h1>
+    <p class="subtitle">A kinetic exploration of the body's most sophisticated defense system — from innate barriers to adaptive memory, visualised through live physics and real-time simulation.</p>
+    <div class="hero-stats reveal rd1">
+      <div><div class="stat-value">2T+</div><div class="stat-label">Lymphocytes in circulation</div></div>
+      <div><div class="stat-value">10⁸</div><div class="stat-label">Unique antibody variants</div></div>
+      <div><div class="stat-value">7 Days</div><div class="stat-label">Avg. adaptive response time</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       IMMUNITY MATRIX
+  ══════════════════════════════════════════════════ -->
+  <section id="matrix">
+    <div class="reveal">
+      <div class="tag">01 — The Immunity Matrix</div>
+      <div class="section-divider"></div>
+      <h2>The Body's<br><span style="color:var(--c-purple-light)">Defense Network</span></h2>
+      <p class="subtitle" style="margin-bottom:3rem">Immunity is the power to resist foreign materials — bacteria, viruses, and toxins — through an intricate network of white blood cells, organs, and chemical signals.</p>
+    </div>
+    <div class="matrix-grid">
+      <div class="glass-card matrix-card reveal rd1" style="--card-accent:linear-gradient(90deg,#6366f1,#818cf8)">
+        <span class="matrix-card-icon">🧬</span>
+        <h3>White Blood Cells</h3>
+        <p>Leukocytes — neutrophils, lymphocytes, monocytes, eosinophils, basophils — patrol the bloodstream, identifying and eliminating foreign threats using pattern recognition.</p>
+      </div>
+      <div class="glass-card matrix-card reveal rd2" style="--card-accent:linear-gradient(90deg,#22d3ee,#818cf8)">
+        <span class="matrix-card-icon">🫀</span>
+        <h3>Lymphoid Organs</h3>
+        <p>The thymus, bone marrow, spleen, and lymph nodes form an interconnected network that produces, matures, and deploys immune cells throughout the body when needed.</p>
+      </div>
+      <div class="glass-card matrix-card reveal rd3" style="--card-accent:linear-gradient(90deg,#34d399,#22d3ee)">
+        <span class="matrix-card-icon">🛡️</span>
+        <h3>Antigen Recognition</h3>
+        <p>Pattern recognition receptors (PRRs) detect conserved pathogen-associated molecular patterns (PAMPs) and initiate rapid immune cascades against the invader.</p>
+      </div>
+      <div class="glass-card matrix-card reveal rd1" style="--card-accent:linear-gradient(90deg,#fb7185,#f43f5e)">
+        <span class="matrix-card-icon">⚗️</span>
+        <h3>Chemical Signalling</h3>
+        <p>Cytokines, interferons, and complement proteins relay distress signals between cells, amplify immune responses, trigger inflammation, and recruit reinforcements.</p>
+      </div>
+      <div class="glass-card matrix-card reveal rd2" style="--card-accent:linear-gradient(90deg,#fbbf24,#fb7185)">
+        <span class="matrix-card-icon">🧪</span>
+        <h3>Antibody Production</h3>
+        <p>B cells differentiate into plasma cells secreting immunoglobulins (IgG, IgM, IgA, IgE, IgD) that bind, neutralise, and mark pathogens for phagocytic destruction.</p>
+      </div>
+      <div class="glass-card matrix-card reveal rd3" style="--card-accent:linear-gradient(90deg,#a78bfa,#6366f1)">
+        <span class="matrix-card-icon">🧠</span>
+        <h3>Immunological Memory</h3>
+        <p>Long-lived memory B and T cells persist for decades after an infection, enabling lightning-fast secondary responses — the very principle that makes vaccines work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       INNATE VS ADAPTIVE
+  ══════════════════════════════════════════════════ -->
+  <section id="innate-adaptive">
+    <div class="sh-center reveal">
+      <div class="tag">02 — The Two Pillars</div>
+      <div class="section-divider"></div>
+      <h2>Innate <span style="color:var(--t-muted)">vs</span> Adaptive</h2>
+      <p class="subtitle">Two complementary systems, evolved to protect at different timescales — one immediate but broad, the other slow yet extraordinarily precise.</p>
+    </div>
+
+    <div class="compare-grid" style="margin-top:3rem">
+      <!-- Innate -->
+      <div class="glass-card compare-card innate reveal rd1">
+        <div class="card-type">🔥 Innate Immunity</div>
+        <h3>First Line of Defense</h3>
+        <p style="color:var(--t-secondary);font-size:.875rem;line-height:1.65">Present from birth. Non-specific and immediate — responds within minutes to hours without needing prior exposure to a pathogen.</p>
+        <ul class="feature-list">
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">Physical Barriers</div>Skin (keratinised epidermis), mucous membranes, nasal cilia, and secretions form a continuous mechanical wall against pathogen invasion.</div>
+          </li>
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">Physiological Barriers</div>Fever response raises body temperature to inhibit microbial growth. Stomach acid (pH 1.5–3.5), lysozyme in tears, and acidic vaginal secretions neutralise threats.</div>
+          </li>
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">Cellular Barriers</div>Neutrophils (first responders), Macrophages (phagocytosis + antigen presentation), Dendritic cells (bridge to adaptive immune system), and NK cells (destroy infected cells without prior sensitisation).</div>
+          </li>
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">Inflammatory Response</div>Mast cells release histamine, vasodilating blood vessels to increase flow of immune cells to the site. Complement cascade is activated to perforate pathogen membranes.</div>
+          </li>
+        </ul>
+        <div class="duration-badge badge-rose" style="margin-top:1.5rem">⚡ Responds in minutes — no memory formed</div>
+      </div>
+
+      <!-- Adaptive -->
+      <div class="glass-card compare-card adaptive reveal rd2">
+        <div class="card-type">🎯 Adaptive Immunity</div>
+        <h3>Precision Defense System</h3>
+        <p style="color:var(--t-secondary);font-size:.875rem;line-height:1.65">Specific, long-lasting, and improving. Develops after first exposure to an antigen and forms immunological memory for lifetime protection.</p>
+        <ul class="feature-list">
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">B Lymphocytes (B Cells)</div>Produced and matured in bone marrow. Activated B cells differentiate into plasma cells secreting antigen-specific antibodies, or into memory B cells persisting for decades.</div>
+          </li>
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">T Lymphocytes (T Cells)</div>Mature in the thymus. Helper T cells (CD4+) coordinate the immune response; Cytotoxic T cells (CD8+) directly kill infected and cancerous cells via perforin+granzyme.</div>
+          </li>
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">Clonal Selection</div>Only lymphocytes whose receptors match the invading antigen are selected, activated, and clonally expanded — yielding extraordinary specificity against millions of unique threats.</div>
+          </li>
+          <li>
+            <span class="feat-bullet"></span>
+            <div><div class="feat-title">Immunological Memory</div>Memory B and T cells patrol the body for years. On re-exposure, they mount a secondary response within 24–48 hours — dramatically reducing severity of illness.</div>
+          </li>
+        </ul>
+        <div class="duration-badge badge-purple" style="margin-top:1.5rem">🧠 Responds in days — memory lasts a lifetime</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       ACTIVE VS PASSIVE
+  ══════════════════════════════════════════════════ -->
+  <section id="active-passive">
+    <div class="reveal">
+      <div class="tag">03 — Acquisition of Immunity</div>
+      <div class="section-divider"></div>
+      <h2>Active <span style="color:var(--t-muted)">vs</span> Passive</h2>
+      <p class="subtitle" style="margin-bottom:2rem">How does the body acquire its shield? Either by building its own (active) or by borrowing one (passive) — each with profound differences in speed, duration, and memory.</p>
+    </div>
+
+    <div class="ap-toggle reveal">
+      <button id="btnActive" class="active" onclick="showPanel('active')">⚡ Active Immunity</button>
+      <button id="btnPassive" onclick="showPanel('passive')">🛡️ Passive Immunity</button>
+    </div>
+
+    <div class="ap-content reveal rd2">
+      <!-- Active Panel -->
+      <div class="ap-panel" id="panelActive">
+        <div class="glass-card ap-sub-card">
+          <div class="sub-tag">Natural Active</div>
+          <h4>🤒 Through Infection</h4>
+          <p>The body encounters a live pathogen and mounts a full immune response. Activated B and T cells proliferate, antibodies are synthesised, and crucially — memory cells are formed that persist for life.</p>
+          <p style="margin-top:.75rem;color:var(--t-secondary);font-size:.85rem">Example: A child who recovers from chickenpox (Varicella) typically has lifelong immunity without ever needing a booster.</p>
+          <div class="duration-badge badge-green">🔒 Lifelong protection · Slow onset (days–weeks)</div>
+        </div>
+        <div class="glass-card ap-sub-card">
+          <div class="sub-tag">Artificial Active</div>
+          <h4>💉 Through Vaccination</h4>
+          <p>A weakened (attenuated), killed (inactivated) pathogen, or just its surface antigens are introduced. The immune system responds as if facing a real threat — forming antibodies and memory cells safely.</p>
+          <p style="margin-top:.75rem;color:var(--t-secondary);font-size:.85rem">Modern mRNA vaccines (e.g., COVID-19) instruct cells to produce spike proteins, triggering adaptive immunity without any live virus involved.</p>
+          <div class="duration-badge badge-green">🧬 Long-term protection · Safer than natural infection</div>
+        </div>
+      </div>
+
+      <!-- Passive Panel -->
+      <div class="ap-panel hidden" id="panelPassive">
+        <div class="glass-card ap-sub-card">
+          <div class="sub-tag">Natural Passive</div>
+          <h4>🤱 Maternal Antibodies</h4>
+          <p>IgG antibodies cross the placental barrier during the third trimester, providing the newborn with a full suite of the mother's immunological history. IgA antibodies are also transferred via breast milk (colostrum).</p>
+          <p style="margin-top:.75rem;color:var(--t-secondary);font-size:.85rem">This passive shield protects the infant for approximately 3–6 months while their own immune system matures, bridging a critical vulnerability window.</p>
+          <div class="duration-badge badge-amber">⏳ Temporary (3–6 months) · No memory formed</div>
+        </div>
+        <div class="glass-card ap-sub-card">
+          <div class="sub-tag">Artificial Passive</div>
+          <h4>🏥 Serums &amp; Anti-venoms</h4>
+          <p>Ready-made antibodies — produced in another organism or via recombinant technology — are injected directly. The recipient's immune system does not participate in generating these antibodies.</p>
+          <p style="margin-top:.75rem;color:var(--t-secondary);font-size:.85rem">Used in emergencies: snake bite anti-venom, tetanus antitoxin, rabies immunoglobulin, botulinum antitoxin. Immediate but temporary protection only.</p>
+          <div class="duration-badge badge-amber">⏳ Immediate onset · Expires in weeks–months · No memory</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       SIMULATION LAB
+  ══════════════════════════════════════════════════ -->
+  <section id="simulation-lab">
+    <div class="reveal">
+      <div class="tag">04 — The Simulation Lab</div>
+      <div class="section-divider"></div>
+      <h2>C-Logic<br><span style="color:var(--c-cyan)">Immunity Simulator</span></h2>
+      <p class="subtitle" style="margin-bottom:2.5rem">Watch Alice build Active immunity and Bob rely on Passive immunity — in real-time. Play the timelines and observe the critical difference: memory vs borrowed protection.</p>
+    </div>
+
+    <div class="terminal-window reveal rd1">
+      <div class="terminal-header">
+        <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+        <div class="t-title">immunoflow_sim.c — Immunity Logic Engine v2.1</div>
+      </div>
+      <div class="terminal-body">
+
+        <!-- ── Alice Panel ── -->
+        <div class="sim-panel">
+          <div class="sim-panel-title">▸ Alice — Active Immunity Protocol</div>
+
+          <div class="character-display alice-display">
+            <div class="infect-ring" id="aliceInfectRing"></div>
+            <div class="neutral-flash" id="aliceNeutralFlash"></div>
+            <div class="sick-overlay" id="aliceSickOverlay" style="display:none"></div>
+            <div class="char-avatar" id="aliceAvatar">🧑</div>
+            <div class="imm-badge" id="aliceBadge">✦ Active Immunity</div>
+            <div class="state-label" id="aliceState">No Immunity — Vulnerable</div>
+          </div>
+
+          <div class="tl-track" id="aliceTrack" style="--fill:linear-gradient(90deg,var(--c-rose),var(--c-purple-light))">
+            <div class="tl-fill" id="aliceFill">
+              <div class="tl-thumb"></div>
+            </div>
+            <div class="event-dot" style="left:33.3%;--ec:var(--c-rose)" id="aDot1" title="Day 10: Pathogen Exposure"></div>
+            <div class="event-dot" style="left:66.6%;--ec:var(--c-emerald)" id="aDot2" title="Day 20: Active Immunity Acquired"></div>
+            <div class="event-dot" style="left:100%;--ec:var(--c-cyan)" id="aDot3" title="Day 30: Re-exposure — Neutralised!"></div>
+          </div>
+          <div class="tl-labels"><span>Day 0</span><span>Day 10</span><span>Day 20</span><span>Day 30</span></div>
+
+          <div class="sim-controls">
+            <button class="sim-btn play" id="alicePlay" onclick="aliceSim.toggle()">▶ Play</button>
+            <button class="sim-btn" onclick="aliceSim.reset()">↺ Reset</button>
+            <div class="day-read" id="aliceDayRead">Day 0</div>
+          </div>
+
+          <div class="console-log" id="aliceLog">
+            <div class="log-line"><span class="log-day">Day 0</span><span class="log-evt info">Alice initialised. Immunity status: NONE. No prior exposure.</span></div>
+          </div>
+        </div>
+
+        <!-- ── Bob Panel ── -->
+        <div class="sim-panel">
+          <div class="sim-panel-title">▸ Bob — Passive Immunity Protocol</div>
+
+          <div class="character-display bob-display">
+            <div class="shield-aura" id="bobShield"></div>
+            <div class="infect-ring" id="bobInfectRing"></div>
+            <div class="sick-overlay" id="bobSick"></div>
+            <div class="char-avatar" id="bobAvatar">🧔</div>
+            <div class="countdown-wrap" id="bobCountdown">
+              <svg class="cd-ring" viewBox="0 0 44 44" width="44" height="44">
+                <circle class="cd-bg" cx="22" cy="22" r="18"/>
+                <circle class="cd-prog" id="cdProg" cx="22" cy="22" r="18"/>
+              </svg>
+              <div class="cd-text" id="cdText">20d</div>
+            </div>
+            <div class="state-label" id="bobState">Normal — No Immunity</div>
+          </div>
+
+          <div class="tl-track" id="bobTrack" style="--fill:linear-gradient(90deg,var(--c-cyan),var(--c-purple-light))">
+            <div class="tl-fill" id="bobFill">
+              <div class="tl-thumb"></div>
+            </div>
+            <div class="event-dot" style="left:0%;--ec:var(--c-cyan)" id="bDot1" title="Day 50: Antiserum administered"></div>
+            <div class="event-dot" style="left:57.1%;--ec:var(--c-amber)" id="bDot2" title="Day 70: Passive immunity expired"></div>
+            <div class="event-dot" style="left:100%;--ec:var(--c-rose)" id="bDot3" title="Day 80: Pathogen exposure — Infected!"></div>
+          </div>
+          <div class="tl-labels"><span>Day 50</span><span>Day 62</span><span>Day 70</span><span>Day 80</span></div>
+
+          <div class="sim-controls">
+            <button class="sim-btn play" id="bobPlay" onclick="bobSim.toggle()">▶ Play</button>
+            <button class="sim-btn" onclick="bobSim.reset()">↺ Reset</button>
+            <div class="day-read" id="bobDayRead">Day 50</div>
+          </div>
+
+          <div class="console-log" id="bobLog">
+            <div class="log-line"><span class="log-day">Day 50</span><span class="log-evt info">Bob initialised. Awaiting antiserum injection. No memory cells present.</span></div>
+          </div>
+        </div>
+
+      </div><!-- terminal-body -->
+    </div><!-- terminal-window -->
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════
+     MAGNETIC FOOTER
+══════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-sub">Development Team — ImmunoFlow 2025</div>
+  <div class="team-names">
+    <span class="team-name" data-name="Soham">Soham</span>
+    <span class="team-name" data-name="Harshit">Harshit</span>
+    <span class="team-name" data-name="Rajat">Rajat</span>
+    <span class="team-name" data-name="Karunesh">Karunesh</span>
+    <span class="team-name" data-name="Adityn">Adityn</span>
+    <span class="team-name" data-name="Amogh">Amogh</span>
+  </div>
+  <div class="footer-copy">ImmunoFlow · A Kinetic Exploration of Human Defense · Built with Spring Physics</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
